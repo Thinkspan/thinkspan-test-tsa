@@ -1,0 +1,20 @@
+{
+  "name": "tsa-intent-classifier",
+  "version": "1.0.0",
+  "description": "TSA Number Request Intent Classifier using EmbeddingGemma",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "bun test",
+    "cli": "bun src/cli/index.ts",
+    "generate-embeddings": "bun scripts/generate-embeddings.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.0.0",
+    "onnxruntime-node": "^1.20.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "commander": "^13.0.0"
+  }
+}
