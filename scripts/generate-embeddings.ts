@@ -10,6 +10,7 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { Embedder } from "../src/classifier/embedder.ts";
 import { ANCHOR_PHRASES } from "../src/anchors/phrases.ts";
+import { NEGATIVE_ANCHOR_PHRASES } from "../src/anchors/negative-phrases.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_PATH = join(__dirname, "../src/anchors/embeddings.json");
@@ -17,6 +18,7 @@ const OUTPUT_PATH = join(__dirname, "../src/anchors/embeddings.json");
 async function main() {
   console.log("=== Anchor Embedding Generator ===\n");
   console.log(`Anchor phrases: ${ANCHOR_PHRASES.length}`);
+  console.log(`Negative anchor phrases: ${NEGATIVE_ANCHOR_PHRASES.length}`);
   console.log(`Output path: ${OUTPUT_PATH}\n`);
 
   // Initialize embedder
@@ -28,6 +30,7 @@ async function main() {
   const startTime = Date.now();
 
   const embeddings = await embedder.embedBatch(ANCHOR_PHRASES);
+  const negativeEmbeddings = await embedder.embedBatch(NEGATIVE_ANCHOR_PHRASES);
 
   const elapsed = Date.now() - startTime;
   console.log(`Generated ${embeddings.length} embeddings in ${elapsed}ms`);
@@ -40,9 +43,12 @@ async function main() {
     quantization: "q8",
     generatedAt: new Date().toISOString(),
     phraseCount: ANCHOR_PHRASES.length,
+    negativePhraseCount: NEGATIVE_ANCHOR_PHRASES.length,
     embeddingDimension: embeddings[0].length,
     phrases: ANCHOR_PHRASES,
+    negativePhrases: NEGATIVE_ANCHOR_PHRASES,
     embeddings: embeddings.map((emb) => Array.from(emb)),
+    negativeEmbeddings: negativeEmbeddings.map((emb) => Array.from(emb)),
   };
 
   // Save to file

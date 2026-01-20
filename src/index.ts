@@ -17,3 +17,4 @@ export {
 } from "./classifier/similarity.ts";
 
 export { ANCHOR_PHRASES } from "./anchors/phrases.ts";
+export { NEGATIVE_ANCHOR_PHRASES } from "./anchors/negative-phrases.ts";
